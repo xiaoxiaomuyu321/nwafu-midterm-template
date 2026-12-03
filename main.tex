@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% !BIB program = biber
+% 西北农林科技大学研究生学位论文进展报告（中期）——随工程内置 nwafuthesis.cls（v1.25 自用兼容版）
+% 参考学校现行公开的研究生学位论文撰写规范（研院〔2024〕1号）。
+% 本项目是【中期进展报告】，在开题报告 LaTeX 模板基础上仅修改文字与章节标题，版式不变。
+% 编译：XeLaTeX -> Biber -> XeLaTeX -> XeLaTeX。
+% 不需要另行安装 nwafuthesis 2.17：本工程内置兼容类文件；移植了所需新版排版参数。
+\input{settings/degree.tex}
+\newif\ifReportDoctor
+\def\ReportDoctorKey{doctor}
+\def\ReportMasterKey{master}
+\ifx\ReportDegreeType\ReportDoctorKey
+  \ReportDoctortrue
+\else\ifx\ReportDegreeType\ReportMasterKey
+  \ReportDoctorfalse
+\else
+  \errmessage{Invalid ReportDegreeType. Use doctor or master in settings/degree.tex}
+\fi\fi
+
+% 2024学校规范要求双面排版；中期进展报告保留原专用封面。
+% 单面电子预览如有需要，将 twoside 改为 oneside，并使用单面页眉方案。
+\ifReportDoctor
+  \documentclass[type=doctor,twoside]{nwafuthesis}
+\else
+  \documentclass[type=master,twoside]{nwafuthesis}
+\fi
+\input{settings/packages.tex}
+\input{settings/info.tex}
+\input{settings/format.tex}
+\input{settings/standard2024.tex}
+% 中期进展报告一级标题：采用阿拉伯数字加点（1. 标题），左对齐，不缩进。
+% 该设置只覆写章级标题，不修改节级1.1、1.1.1等既有编号。
+\makeatletter
+\ctexset{%
+  chapter = {%
+    name = {,},
+    number = {\arabic{chapter}.},
+    aftername = {\hspace{0.5\ccwd}},
+    format = {\zihao{3}\normalfont\nwafu@hei\raggedright},
+    indent = 0pt,
+  },
+}
+\makeatother
+
+
+\nwafuset{
+  style = {
+    auto-make-cover = false,
+    bib-resource = {references.bib},
+  },
+  info = {
+    title = {\ReportTitle},
+    title* = {\ReportTitleEN},
+    department = {\ReportDepartment},
+    major = {\ReportDiscipline},
+    author = {\ReportStudent},
+    supervisor = {{\ReportSupervisor}},
+    student-id = {\ReportStudentID},
+  },
+}
+% 正文字体：Windows 优先学校要求的宋体/Times New Roman。
+% 无 Windows 商业字体的环境采用开源回退（仅供预览，不声称完全同字形）。
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{%
+  \nwafuset{style={font=times*,cjk-font=windows}}%
+}{%
+  \nwafuset{style={font=lm,cjk-font=fandol}}%
+}
+% 本地内置 nwafuthesis 1.25 接口：只使用 info/degree，避免 2.17 的 info/ptype 冲突。
+% 参考文献样式需安装 gb7714-2025ay（由最新版 biblatex-gb7714-2015 提供）。
+
+\nwafuset{info={degree=academic}}
+
+\begin{document}
+\makeopeningcover
+% 专用封面后保留空白背面，目录从奇数页开始。
+\clearpage\thispagestyle{empty}\null\clearpage
+\ApplyReportThesisGeometry
+\frontmatter
+\setreportheader
+\tableofcontents
+\cleardoublepage
+\mainmatter
+\setreportheader
+\raggedbottom
+% 原 nwafuthesis 类已提供20pt正文行距；不重复调用字体基线设置。
+
+\include{contents/01-purpose}
+\include{contents/02-route}
+\include{contents/03-progress}
+\include{contents/04-achievements}
+\include{contents/05-problems}
+\include{contents/06-plan}
+
+\bibmatter*
+\setreportheader
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\markboth{参考文献}{参考文献}
+\printbibliography[heading=none]
+\end{document}

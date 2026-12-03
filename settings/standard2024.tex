@@ -1,0 +1,44 @@
+% ==============================================================
+% 西北农林科技大学学位论文撰写规范（研院〔2024〕1号）
+% 中期进展报告沿用学位论文的正文排版指标；封面沿用中期考核专用格式。
+% 参照学校2024年规范及 nwafuthesis-l3 2.13--2.17 公开版式更新，将中期进展报告需要的参数集中管理；正文类文件继续用项目内置1.25兼容版。
+% ==============================================================
+
+% 纸张：A4 ；正文边距：上3.0cm/下2.5cm/左2.6cm/右2.6cm
+% 页眉距纸边2.0cm，页脚基线距纸边1.75cm。
+% 采用内容与页脚分隔的 geometry 固定参数，而非扩大正文高度。
+\newcommand{\ApplyReportThesisGeometry}{%
+  \newgeometry{top=3.0cm,bottom=2.5cm,left=2.6cm,right=2.6cm,%
+    headheight=14pt,headsep=0.45cm,footskip=0.75cm}%
+}
+% 小四号正文及约20pt行距已由 nwafuthesis 类的 zihao=-4 与 linespread 统一设置。
+% 不得追加 \fontsize{12pt}{20pt}\selectfont，否则会叠加类的行距倍率导致约27.6pt。
+
+% 逐页正文边界与页眉页脚由类文件和标准版心联合控制。
+% 不使用 \enlargethispage 压缩正文，也不使用全局 \sloppy。
+
+% 自然科学类图表题使用中英双语，图表编号沿用分章形式。
+% 带可选短标题，目录和图表清单中只打印中文，减少换行风险。
+\newcommand{\ReportBiCaption}[2]{%
+  \caption[#1]{#1\protect\\[2pt]{\normalfont #2}}%
+}
+\DeclareCaptionFont{nwafuFive}{\fontsize{10.5pt}{18pt}\selectfont}
+\captionsetup{font=nwafuFive,justification=centering,skip=8pt}
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1pt}
+\setlength{\cmidrulewidth}{1pt}
+
+% 参考文献：著者-出版年制，无序号，五号字，16磅行距，条目前3磅。
+% 挂缩由 nwafuthesis 文献样式负责，本项目仅设置可控字号间距。
+\AtBeginDocument{%
+  \renewcommand{\bibfont}{\fontsize{10.5pt}{16pt}\selectfont}%
+  \setlength{\bibitemsep}{3pt}%
+}
+
+% Latin Modern Math 若缺粗体字形，加载本地可用的数学粗体字体。
+% 保持工程自带1.25类文件下的数学字形兼容，不改正文内容。
+\AtBeginDocument{%
+  \IfFontExistsTF{NewCMMath-Bold.otf}
+    {\setmathfont[version=bold]{NewCMMath-Bold.otf}}
+    {}%
+}

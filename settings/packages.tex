@@ -1,0 +1,21 @@
+% 用户可按需添加宏包。nwafuthesis 已加载常用排版宏包。
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{booktabs}
+\usepackage{array}
+% 表格定宽列：左对齐，避免窄列强制两端对齐造成异常字间距。
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+% 长 URL/DOI 允许在更多位置自然断行，防止参考文献越过右页边距。
+\usepackage{xurl}
+\usepackage{siunitx}
+
+\usepackage{etoolbox}
+
+% 图件允许按正文排版需要浮动，以减少非必要留白
+\usepackage{float}

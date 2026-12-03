@@ -1,0 +1,42 @@
+% 图表排版代码片段（此文件本身不被 main.tex 引用）。
+% 可直接运行的示例已放入正文：
+%   - 图片：contents/01-purpose.tex、contents/02-route.tex；图片文件见 figs/example-*.png
+%   - 表格：contents/04-achievements.tex、contents/06-plan.tex
+% 下面保留空白骨架，便于复制到其他章节后自行填写。
+
+% 图片插入骨架（图片放入 figs/，无需写路径前缀）
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.88\textwidth]{your-figure}
+%   \ReportBiCaption{中文图题}{English caption}
+%   \label{fig:your-figure}
+% \end{figure}
+% 正文引用：如图~\ref{fig:your-figure} 所示。
+
+% 时间进度表骨架
+% \begin{table}[htbp]
+%   \centering
+%   \ReportBiCaption{工作进度安排}{Example: Schedule of the work}
+%   \label{tab:schedule}
+%   \begin{tabular}{lll}
+%     \toprule
+%     阶段 & 工作内容 & 阶段成果 \\
+%     \midrule
+%     & & \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+% 经费预算表骨架
+% \begin{table}[htbp]
+%   \centering
+%   \ReportBiCaption{经费预算}{Example: Budget of the project}
+%   \label{tab:budget}
+%   \begin{tabular}{lll}
+%     \toprule
+%     经费项目 & 测算依据 & 金额（万元） \\
+%     \midrule
+%     & & \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
